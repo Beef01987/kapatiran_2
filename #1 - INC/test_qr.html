@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kapatiran Hub — Local Test QR Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-md p-6 max-w-sm w-full text-center space-y-4">
+    <h1 class="text-lg font-bold text-slate-800">Local Test QR Code</h1>
+    <p class="text-xs text-slate-500">Right-click the QR image below and click <strong>Save image as</strong> to test photo upload, or scan it with your camera.</p>
+    <div id="qrcode" class="flex justify-center p-4 bg-white border border-slate-200 rounded-xl"></div>
+    <input type="text" id="qrText" value="INC-TEST-2026-0001" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs text-center font-mono" />
+    <button type="button" id="regenBtn" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold py-2 rounded-lg">Generate New Test QR</button>
+  </div>
+
+  <script>
+    const qrContainer = document.getElementById('qrcode');
+    const qrInput = document.getElementById('qrText');
+
+    function renderQr() {
+      qrContainer.innerHTML = '';
+      new QRCode(qrContainer, {
+        text: qrInput.value.trim() || 'INC-TEST-2026-0001',
+        width: 200,
+        height: 200,
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    document.getElementById('regenBtn').onclick = renderQr;
+    renderQr();
+  </script>
+</body>
+</html>
